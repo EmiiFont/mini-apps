@@ -1,0 +1,33 @@
+{
+  "identifier" : "8F4E2C1A-9B7D-4E3F-A2C6-5D8E7F1A3B9C",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "63E4B4A4",
+      "localizations" : [
+        {
+          "description" : "Remove the watermark, unlock high-resolution export. One-time purchase — no subscription, yours forever, on all your devices.",
+          "displayName" : "ID Copy Kit Unlock"
+        }
+      ],
+      "productID" : "com.idcopykit.unlock",
+      "referenceName" : "Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0,
+    "patch" : 0
+  }
+}
