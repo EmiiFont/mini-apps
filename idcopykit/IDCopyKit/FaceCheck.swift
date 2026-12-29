@@ -26,8 +26,13 @@ enum FaceCheck {
     private static let centerBand: ClosedRange<CGFloat> = 0.30...0.70
     private static let eyesBand: ClosedRange<CGFloat> = 0.25...0.60
 
-    static func analyze(_ image: UIImage) -> FaceCheckResult {
-        guard let ci = CIImage(image: image) else { return FaceCheckResult() }
+    static func analyze(_ image: UIImage, aspect: CGFloat = 1.0) -> FaceCheckResult {
+        // Measure the frame the portal will see: apply the same center-crop
+        // to the spec aspect that PhotoExporter applies on export. Measuring
+        // the raw photo would report head sizes that the crop changes.
+        let cropped = PhotoExporter.croppedToAspect(image, aspect: aspect)
+        guard let ci = CIImage(image: cropped) else { return FaceCheckResult() }
+        let bounds = ci.extent
         let rectangles = VNDetectFaceRectanglesRequest()
         let landmarks = VNDetectFaceLandmarksRequest()
         let handler = VNImageRequestHandler(ciImage: ci, options: [:])

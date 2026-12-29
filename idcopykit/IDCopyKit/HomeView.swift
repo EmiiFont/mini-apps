@@ -12,6 +12,8 @@ struct HomeView: View {
     @State private var scanning = false
     @State private var pickingSide: ScanSide?
     @State private var adjusting: PendingAdjust?
+    @State private var photoCrop: PendingPhotoCrop?
+    @State private var cameraPhoto = false
     @State private var pdfData: Data?
     @State private var photoData: Data?
     @State private var isExporting = false
@@ -45,7 +47,7 @@ struct HomeView: View {
                     photoSections
                 }
             }
-            .navigationTitle("ID Copy Kit")
+            .navigationTitle("Passport & ID Scan")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     if store.unlocked {
@@ -84,9 +86,25 @@ struct HomeView: View {
             }
             .sheet(item: $pickingSide) { side in
                 GalleryPicker { image in
-                    handlePicked(image, side: side)
+                    if config.mode == .photo {
+                        photoCrop = PendingPhotoCrop(image: image, aspect: photoSpec.pixels.width / photoSpec.pixels.height)
+                    } else {
+                        handlePicked(image, side: side)
+                    }
                 }
                 .ignoresSafeArea()
+            }
+            .sheet(isPresented: $cameraPhoto) {
+                CameraPicker { image in
+                    photoCrop = PendingPhotoCrop(image: image, aspect: photoSpec.pixels.width / photoSpec.pixels.height)
+                }
+                .ignoresSafeArea()
+            }
+            .sheet(item: $photoCrop) { item in
+                PhotoCropView(image: item.image, aspect: item.aspect) { cropped in
+                    document.front = cropped
+                    updateFaceCheck()
+                }
             }
             .sheet(item: $adjusting) { item in
                 NavigationStack {
@@ -243,15 +261,20 @@ struct HomeView: View {
             Section("Composition checks") {
                 checkRow(
                     check.headOK,
-                    "Head height \(Int((check.headFraction * 100).rounded()))% of frame — spec: 50–69%"
+                    check.headOK
+                        ? "Head height \(Int((check.headFraction * 100).rounded()))% of frame — within the 50–69% spec"
+                        : "Head fills \(Int((check.headFraction * 100).rounded()))% of frame — tap ✏️ and zoom in (target 50–69%)"
                 )
-                checkRow(check.centeredOK, "Face centered horizontally")
+                checkRow(
+                    check.centeredOK,
+                    check.centeredOK ? "Face centered horizontally" : "Face is off-center — drag the photo in the crop screen"
+                )
                 checkRow(check.eyesOK, "Eye line in the upper band")
                 checkRow(
                     check.backgroundOK,
                     check.backgroundOK
                         ? "Background bright & uniform"
-                        : "Background too dark or uneven — retake against a plain wall"
+                        : "Background too dark or uneven — retake against a plain, bright wall"
                 )
             }
         }
@@ -348,7 +371,7 @@ struct HomeView: View {
             if document.front != nil {
                 exportPhoto()
             } else {
-                scanning = true
+                cameraPhoto = true
             }
         } else if document.isComplete {
             export()
@@ -437,12 +460,16 @@ struct HomeView: View {
             HStack(spacing: 16) {
                 if let image {
                     Button {
-                        adjusting = PendingAdjust(side: side, image: image)
+                        if config.mode == .photo {
+                            photoCrop = PendingPhotoCrop(image: image, aspect: photoSpec.pixels.width / photoSpec.pixels.height)
+                        } else {
+                            adjusting = PendingAdjust(side: side, image: image)
+                        }
                     } label: {
                         Image(systemName: "pencil.circle")
                             .font(.title3)
                     }
-                    .accessibilityLabel("Adjust \(title) corners")
+                    .accessibilityLabel("Adjust \(title) crop")
 
                     Menu {
                         Button {
@@ -473,12 +500,16 @@ struct HomeView: View {
                     .accessibilityLabel("Choose \(title) from gallery")
 
                     Button {
-                        scanning = true
+                        if config.mode == .photo {
+                            cameraPhoto = true
+                        } else {
+                            scanning = true
+                        }
                     } label: {
                         Image(systemName: "camera.fill")
                             .font(.title3)
                     }
-                    .accessibilityLabel("Scan \(title) with camera")
+                    .accessibilityLabel("Capture \(title) with camera")
                 }
             }
             .buttonStyle(.borderless)
@@ -621,6 +652,13 @@ struct HomeView: View {
 
 extension ScanSide: Identifiable {
     var id: String { rawValue }
+}
+
+/// An image waiting for the photo crop screen (photo mode).
+struct PendingPhotoCrop: Identifiable {
+    let image: UIImage
+    let aspect: CGFloat
+    var id: String { "\(aspect)" }
 }
 
 /// An image captured (or picked) that is waiting for corner adjustment.

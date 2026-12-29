@@ -53,7 +53,7 @@ enum PhotoExporter {
         return compressExact(exact, maxBytes: spec.maxBytes)
     }
 
-    private static func croppedToAspect(_ image: UIImage, aspect: CGFloat) -> UIImage {
+    static func croppedToAspect(_ image: UIImage, aspect: CGFloat) -> UIImage {
         let size = image.size
         let current = size.width / size.height
         let cropRect: CGRect

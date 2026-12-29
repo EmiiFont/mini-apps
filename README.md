@@ -9,7 +9,7 @@ source, project definition, release scripts, and App Store metadata.
 
 | App | Platform | Status | Description |
 |---|---|---|---|
-| [ID Copy Kit](idcopykit/) | iOS | 🟢 Shipping | Scan both sides of an ID onto one exact-size page, compressed to portal limits, watermarked for safety. On-device only. |
+| [Passport & ID Scan to PDF](idcopykit/) | iOS | 🟢 Shipping | Scan both sides of an ID onto one exact-size page, compressed to portal limits, watermarked for safety. On-device only. |
 
 ## Philosophy
 

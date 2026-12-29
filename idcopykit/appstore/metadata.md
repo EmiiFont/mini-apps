@@ -1,11 +1,11 @@
 # App Store listing — copy & paste into App Store Connect
 
 ## Identity
-- **App Name:** ID Copy Kit — Scan ID to PDF
+- **App Name:** Passport & ID Scan to PDF
 - **Subtitle:** No uploads. No subscription.
 - **Bundle ID:** com.dominocode.idcopykit (IAP: com.dominocode.idcopykit.unlock)
 - **Primary Category:** Utilities · **Secondary:** Photo & Video
-- **Price:** Free with $7.99 non-consumable IAP (`com.idcopykit.unlock`)
+- **Price:** Free with $3.99 non-consumable IAP (`com.dominocode.idcopykit.unlock`)
 
 ## Keywords (100 chars max — none repeat name/subtitle words)
 ```
@@ -23,7 +23,7 @@ limits, face checks. On-device only. Free to scan and export.
 Submitting your ID keeps failing — rejected files, wrong sizes, scanner
 subscriptions that cost $10/week for a job you do twice a year.
 
-ID Copy Kit is the honest scanner for ID submissions:
+Passport & ID Scan to PDF is the honest scanner for ID submissions:
 
 SCAN — one session captures front and back, auto-crops, straightens.
 COPY — both sides on one page at exact real-world size (85.6 × 54 mm).

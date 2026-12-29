@@ -1,4 +1,4 @@
-# ID Copy Kit
+# Passport & ID Scan to PDF
 
 Scan an ID front + back, place both sides on one page at exact real-world
 dimensions, watermark it for safety, and compress it to portal upload limits.
@@ -65,7 +65,7 @@ open IDCopyKit.xcodeproj
 
 1. Sign the Paid Applications Agreement.
 2. Create In-App Purchase: **Non-Consumable**, product ID
-   `com.idcopykit.unlock`, price tier $7.99 (Tier 8), name "ID Copy Kit
+   `com.idcopykit.unlock`, price tier $7.99 (Tier 8), name "Passport & ID Scan to PDF
    Unlock".
 3. Privacy nutrition label: **Data Not Collected** — this is a marketing
    asset, put it in your subtitle/reviews strategy.

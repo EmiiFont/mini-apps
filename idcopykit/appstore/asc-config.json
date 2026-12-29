@@ -1,0 +1,16 @@
+{
+  "app_name": "ID Copy Kit - Scan ID to PDF",
+  "bundle_id": "com.dominocode.idcopykit",
+  "app_id": "6853309365",
+  "version": "1.0",
+  "build": "2",
+  "locale": "en-US",
+  "sku": "idcopykit1",
+  "iap": {
+    "name": "ID Copy Kit Unlock",
+    "product_id": "com.dominocode.idcopykit.unlock",
+    "price_tier": 4,
+    "description": "Removes the watermark. Unlocks the print-quality export."
+  },
+  "review_details_id": "7a1c2047-d93a-4cf5-81bd-6ea2513b5662"
+}
