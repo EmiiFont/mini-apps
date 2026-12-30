@@ -42,8 +42,12 @@ struct HomeView: View {
                     hydrated = true
                     workingWeight = gym.lastWeight(for: exercise)
                     let args = ProcessInfo.processInfo.arguments
-                    if args.contains("--demo-heavy") { workingWeight = 225 }
+                    if args.contains("--demo-heavy") {
+                        gym.schemeID = "startingStrength"
+                        workingWeight = 225
+                    }
                     if args.contains("--show-session") { showSession = true }
+                    if args.contains("--show-paywall") { showPaywall = true }
                 }
             }
             .toolbar {
@@ -63,7 +67,10 @@ struct HomeView: View {
                     .environmentObject(pro)
             }
             .sheet(isPresented: $showPaywall) {
-                PaywallView(store: store)
+                PaywallView(
+                    store: store,
+                    priceOverride: ProcessInfo.processInfo.arguments.contains("--show-paywall") ? "$1.99" : nil
+                )
             }
         }
     }

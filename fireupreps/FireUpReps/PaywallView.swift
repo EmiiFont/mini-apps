@@ -4,6 +4,7 @@ import SwiftUI
 /// Pro adds custom lifts and session history, once, no subscription.
 struct PaywallView: View {
     @ObservedObject var store: StoreManager
+    var priceOverride: String? = nil
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -42,7 +43,9 @@ struct PaywallView: View {
                     Button {
                         Task { await store.purchase() }
                     } label: {
-                        Text(store.product.map { "Unlock — \($0.displayPrice) once" } ?? "Unlock Pro")
+                        Text(priceOverride.map { "Unlock Pro — \($0) once" }
+                             ?? store.product.map { "Unlock — \($0.displayPrice) once" }
+                             ?? "Unlock Pro")
                             .fontWeight(.semibold)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)

@@ -1,0 +1,33 @@
+{
+  "identifier" : "6C1A2E4F-8B3D-4C9E-A1B2-7D5E8F9A0C1B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "4A8C2D1E",
+      "localizations" : [
+        {
+          "description" : "Custom lifts and session history. One-time purchase — no subscription.",
+          "displayName" : "Fire Up Reps Pro Unlock"
+        }
+      ],
+      "productID" : "com.dominocode.fireupreps.unlock",
+      "referenceName" : "Pro Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0,
+    "patch" : 0
+  }
+}
