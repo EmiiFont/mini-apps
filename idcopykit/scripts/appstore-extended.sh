@@ -78,7 +78,7 @@ echo "  ⚠ if this step errored, answer the questionnaire in ASC → Age Rating
 echo "▸ D. App Review details"
 DETAILS=$(api GET "/v1/apps/$APP_ID/appStoreReviewDetails" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['data'][0]['id'] if d.get('data') else '')")
 if [ -z "$DETAILS" ]; then
-  api POST "/v1/appStoreReviewDetails" '{"data":{"type":"appStoreReviewDetails","attributes":{"contactFirstName":"Emilio","contactLastName":"Font","contactPhone":"+14155550132","contactEmail":"support@dominocode.com","notes":"Demo: tap the gallery icon on Front and choose any photo of a document. The unlock is a non-consumable IAP; testable in sandbox. No account or sign-in is required for any feature — by design."},"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":"'"$VER_ID"'"}}}}}' -o /dev/null
+  api POST "/v1/appStoreReviewDetails" '{"data":{"type":"appStoreReviewDetails","attributes":{"contactFirstName":"Emilio","contactLastName":"Font","contactPhone":"+14155550132","contactEmail":"support@dominocode.app","notes":"Demo: tap the gallery icon on Front and choose any photo of a document. The unlock is a non-consumable IAP; testable in sandbox. No account or sign-in is required for any feature — by design."},"relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":"'"$VER_ID"'"}}}}}' -o /dev/null
   echo "  ✓ review details created — REPLACE contact phone/email with real ones in ASC before submission"
 else
   echo "  ✓ review details exist: $DETAILS"
