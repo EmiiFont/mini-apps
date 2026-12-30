@@ -1,6 +1,6 @@
 # Mini Apps
 
-A collection of small, focused mobile apps by [DominoCode](https://dominocode.com).
+A collection of small, focused mobile apps by [DominoCode](https://dominocode.app).
 
 Each app lives in its own directory with everything needed to build and ship it:
 source, project definition, release scripts, and App Store metadata.
