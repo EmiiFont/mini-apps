@@ -18,9 +18,10 @@ struct PlateLoad: Equatable {
     }
 
     private func formatted(_ v: Double) -> String {
+        // Exact decimal without trailing .0 — 1.25 must never round to 1.2.
         v.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(v))
-            : String(format: "%.2g", v)
+            ? String(Int(v.rounded()))
+            : String(format: "%g", v)
     }
 }
 
@@ -48,6 +49,13 @@ enum WarmupMath {
         case .lbs: return 45
         case .kgs: return 20
         }
+    }
+
+    static func convert(_ weight: Double, from: Unit, to: Unit) -> Double {
+        guard from != to else { return weight }
+        let kg = from == .lbs ? weight * 0.453592 : weight
+        let converted = to == .lbs ? kg / 0.453592 : kg
+        return roundToPlates(converted, bar: barWeight(for: to), unit: to)
     }
 
     /// Rounds a target weight down to the nearest loadable increment.
@@ -91,7 +99,7 @@ enum WarmupMath {
                 remainder -= p
             }
         }
-        return PlateLoad(plates: loaded.reversed())
+        return PlateLoad(plates: loaded) // already heaviest-first
     }
 }
 

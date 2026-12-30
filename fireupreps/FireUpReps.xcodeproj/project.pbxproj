@@ -8,22 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		2639EBA0C42AC9097BEE7D4A /* Programs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0654750FFEB4BED826134985 /* Programs.swift */; };
+		277492936478B5D6B4D2C331 /* ProViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B4038335677365FB6C873B /* ProViews.swift */; };
 		293AF4283319A0C62591E19B /* FireUpRepsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B2F0F351DD7022BB972808 /* FireUpRepsApp.swift */; };
 		2DC9D4C087E00F9120449FD3 /* WarmupMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8B1A6DB18A4B4D7844E348 /* WarmupMath.swift */; };
+		389843305A11C5E7A30C44FD /* ProFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 232131FF1FCFD7A23008FEB2 /* ProFeatures.swift */; };
 		50DC65C8CA81ADFEC1E9D6AF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528379940FD34BD7D32302E5 /* SettingsView.swift */; };
 		62AEFB0750ABAACEFE5714B4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11116FEAD7146F9CF9CA70A /* HomeView.swift */; };
 		6CB380C90AE707BA22B29EE1 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D1087FD0AFC048BE34E676 /* StoreManager.swift */; };
 		D71710ADB8E8C5D4199A85A8 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDEDAEA79AF1084CAB672C7 /* SessionView.swift */; };
 		D7BA1634CC86F726E874628F /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B189861E46301D7EFCC84BAC /* PaywallView.swift */; };
 		E04E390C3661A2AD2FEA6E05 /* GymState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BDB4003659281CDD85201E6 /* GymState.swift */; };
+		FC784A140E9FAE5BDB7BFD66 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A9065928F3DB4881AB8157 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0654750FFEB4BED826134985 /* Programs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Programs.swift; sourceTree = "<group>"; };
 		0BDB4003659281CDD85201E6 /* GymState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymState.swift; sourceTree = "<group>"; };
 		1C8B1A6DB18A4B4D7844E348 /* WarmupMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarmupMath.swift; sourceTree = "<group>"; };
+		232131FF1FCFD7A23008FEB2 /* ProFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProFeatures.swift; sourceTree = "<group>"; };
 		27D1087FD0AFC048BE34E676 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		32B4038335677365FB6C873B /* ProViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProViews.swift; sourceTree = "<group>"; };
 		528379940FD34BD7D32302E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		58A9065928F3DB4881AB8157 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		8FDEDAEA79AF1084CAB672C7 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		A00E4BC26851EAF677885BB1 /* FireUpReps.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FireUpReps.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11116FEAD7146F9CF9CA70A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -49,10 +55,13 @@
 				A11116FEAD7146F9CF9CA70A /* HomeView.swift */,
 				B2956B9BE1079B931F4D82B2 /* Info.plist */,
 				B189861E46301D7EFCC84BAC /* PaywallView.swift */,
+				232131FF1FCFD7A23008FEB2 /* ProFeatures.swift */,
 				0654750FFEB4BED826134985 /* Programs.swift */,
+				32B4038335677365FB6C873B /* ProViews.swift */,
 				8FDEDAEA79AF1084CAB672C7 /* SessionView.swift */,
 				528379940FD34BD7D32302E5 /* SettingsView.swift */,
 				27D1087FD0AFC048BE34E676 /* StoreManager.swift */,
+				58A9065928F3DB4881AB8157 /* Theme.swift */,
 				1C8B1A6DB18A4B4D7844E348 /* WarmupMath.swift */,
 			);
 			path = FireUpReps;
@@ -125,10 +134,13 @@
 				E04E390C3661A2AD2FEA6E05 /* GymState.swift in Sources */,
 				62AEFB0750ABAACEFE5714B4 /* HomeView.swift in Sources */,
 				D7BA1634CC86F726E874628F /* PaywallView.swift in Sources */,
+				389843305A11C5E7A30C44FD /* ProFeatures.swift in Sources */,
+				277492936478B5D6B4D2C331 /* ProViews.swift in Sources */,
 				2639EBA0C42AC9097BEE7D4A /* Programs.swift in Sources */,
 				D71710ADB8E8C5D4199A85A8 /* SessionView.swift in Sources */,
 				50DC65C8CA81ADFEC1E9D6AF /* SettingsView.swift in Sources */,
 				6CB380C90AE707BA22B29EE1 /* StoreManager.swift in Sources */,
+				FC784A140E9FAE5BDB7BFD66 /* Theme.swift in Sources */,
 				2DC9D4C087E00F9120449FD3 /* WarmupMath.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

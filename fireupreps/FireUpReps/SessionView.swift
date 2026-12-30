@@ -8,6 +8,8 @@ struct SessionView: View {
     let workingWeight: Double
 
     @EnvironmentObject private var gym: GymState
+    @EnvironmentObject private var store: StoreManager
+    @EnvironmentObject private var pro: ProData
     @Environment(\.dismiss) private var dismiss
 
     @State private var index = 0
@@ -31,8 +33,9 @@ struct SessionView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 28) {
-                Text("\(exercise.emoji) \(exercise.name)")
+                Label(exercise.name, systemImage: "flame.fill")
                     .font(.title3.weight(.semibold))
+                    .foregroundStyle(Color.brandAccent)
                     .padding(.top, 24)
 
                 currentSetCard
@@ -54,7 +57,7 @@ struct SessionView: View {
                         .padding(.vertical, 14)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(isFinal ? .green : .accentColor)
+                    .tint(isFinal ? .green : .brandAccent)
                 }
 
                 Button("End session") { dismiss() }
@@ -108,7 +111,7 @@ struct SessionView: View {
         .padding(.vertical, 40)
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
-        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 20))
+        .background(Color.brandSurface, in: RoundedRectangle(cornerRadius: 20))
         .padding(.horizontal)
     }
 
@@ -119,7 +122,7 @@ struct SessionView: View {
                     .stroke(.quaternary, lineWidth: 10)
                 Circle()
                     .trim(from: 0, to: progress)
-                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .stroke(Color.brandAccent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.linear(duration: 1), value: secondsLeft)
                 Text("\(secondsLeft)s")
@@ -159,6 +162,15 @@ struct SessionView: View {
     private func advance() {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         if isFinal {
+            if store.unlocked {
+                pro.logSession(
+                    exercise: exercise.name,
+                    weight: workingWeight,
+                    unit: gym.unit,
+                    scheme: WarmupScheme.by(id: gym.schemeID).name,
+                    sets: ladder.count
+                )
+            }
             dismiss()
             return
         }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The one honest paywall: everything works free; the unlock removes the
-/// watermark and raises export resolution. One-time purchase, no subscription.
+/// The one honest paywall: the calculator and session timer stay free forever.
+/// Pro adds custom lifts and session history, once, no subscription.
 struct PaywallView: View {
     @ObservedObject var store: StoreManager
     @Environment(\.dismiss) private var dismiss
@@ -9,25 +9,25 @@ struct PaywallView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                Image(systemName: "checkmark.seal.fill")
+                Image(systemName: "flame.fill")
                     .font(.system(size: 56))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Color.brandAccent)
+                    .padding(.top, 24)
 
-                Text("One-time unlock")
+                Text("Fire Up Reps Pro")
                     .font(.largeTitle.bold())
 
-                Text("Everything scans and exports free — your PDF just carries a watermark. The unlock removes it and sharpens exports for print.")
+                Text("The warm-up calculator and rest timer are free forever. Go Pro for unlimited custom lifts and a full log of every warm-up session.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
 
                 VStack(alignment: .leading, spacing: 14) {
-                    benefit("No watermark on PDF exports")
-                    benefit("Unlimited passport-photo exports")
-                    benefit("High-resolution export for print")
+                    benefit("Unlimited custom lifts — rows, front squats, accessories")
+                    benefit("Session history — every warm-up logged on-device")
                     benefit("Yours forever — no subscription, ever")
-                    benefit("Works on all your devices")
+                    benefit("No account — works offline in any gym")
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
@@ -35,18 +35,20 @@ struct PaywallView: View {
                 Spacer()
 
                 if store.unlocked {
-                    Label("Unlocked — thank you!", systemImage: "checkmark.circle.fill")
+                    Label("Pro unlocked — thank you!", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                         .font(.headline)
                 } else {
                     Button {
                         Task { await store.purchase() }
                     } label: {
-                        Text(store.product.map { "Unlock — \($0.displayPrice) once" } ?? "Unlock")
+                        Text(store.product.map { "Unlock — \($0.displayPrice) once" } ?? "Unlock Pro")
+                            .fontWeight(.semibold)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(.brandAccent)
 
                     Button("Restore purchase") {
                         Task { await store.restore() }
@@ -60,10 +62,11 @@ struct PaywallView: View {
                         .foregroundStyle(.red)
                 }
 
-                Text("No account. No uploads. This app never sends your ID anywhere.")
+                Text("No account. No cloud. Your workout data never leaves your phone.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .padding(.bottom, 16)
             }
             .padding()
             .navigationBarTitleDisplayMode(.inline)

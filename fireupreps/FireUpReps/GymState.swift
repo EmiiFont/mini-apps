@@ -35,7 +35,8 @@ final class GymState: ObservableObject {
             restSeconds = decoded.restSeconds
             lastWeights = decoded.lastWeights
         } else {
-            unit = .lbs
+            let isUS = Locale.current.measurementSystem == .us || Locale.current.regionCode == "US"
+            unit = isUS ? .lbs : .kgs
             schemeID = WarmupScheme.all[0].id
             restSeconds = 90
             lastWeights = [:]
@@ -57,7 +58,7 @@ final class GymState: ObservableObject {
     }
 
     func lastWeight(for exercise: Exercise) -> Double {
-        lastWeights[exercise.id] ?? WarmupMath.barWeight(for: unit) + WarmupMath.smallestIncrement(for: unit) * 4
+        lastWeights[exercise.id] ?? WarmupMath.barWeight(for: unit) * 3 // 135 lbs / 60 kg default
     }
 
     func setLastWeight(_ weight: Double, for exercise: Exercise) {
