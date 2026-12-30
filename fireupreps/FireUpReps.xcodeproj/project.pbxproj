@@ -15,6 +15,7 @@
 		50DC65C8CA81ADFEC1E9D6AF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528379940FD34BD7D32302E5 /* SettingsView.swift */; };
 		62AEFB0750ABAACEFE5714B4 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11116FEAD7146F9CF9CA70A /* HomeView.swift */; };
 		6CB380C90AE707BA22B29EE1 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D1087FD0AFC048BE34E676 /* StoreManager.swift */; };
+		C1F71EDA2E8508501C68FFB4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1AB03115C23A7823A0901B9F /* Assets.xcassets */; };
 		D71710ADB8E8C5D4199A85A8 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDEDAEA79AF1084CAB672C7 /* SessionView.swift */; };
 		D7BA1634CC86F726E874628F /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B189861E46301D7EFCC84BAC /* PaywallView.swift */; };
 		E04E390C3661A2AD2FEA6E05 /* GymState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BDB4003659281CDD85201E6 /* GymState.swift */; };
@@ -24,6 +25,7 @@
 /* Begin PBXFileReference section */
 		0654750FFEB4BED826134985 /* Programs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Programs.swift; sourceTree = "<group>"; };
 		0BDB4003659281CDD85201E6 /* GymState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymState.swift; sourceTree = "<group>"; };
+		1AB03115C23A7823A0901B9F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1C8B1A6DB18A4B4D7844E348 /* WarmupMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarmupMath.swift; sourceTree = "<group>"; };
 		232131FF1FCFD7A23008FEB2 /* ProFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProFeatures.swift; sourceTree = "<group>"; };
 		27D1087FD0AFC048BE34E676 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
@@ -50,6 +52,7 @@
 		47327243C78DA0B450431C07 /* FireUpReps */ = {
 			isa = PBXGroup;
 			children = (
+				1AB03115C23A7823A0901B9F /* Assets.xcassets */,
 				F0B2F0F351DD7022BB972808 /* FireUpRepsApp.swift */,
 				0BDB4003659281CDD85201E6 /* GymState.swift */,
 				A11116FEAD7146F9CF9CA70A /* HomeView.swift */,
@@ -83,6 +86,7 @@
 			buildConfigurationList = 4239AE9A365C664FEB534A8E /* Build configuration list for PBXNativeTarget "FireUpReps" */;
 			buildPhases = (
 				EE042FECE7F67C9334714E11 /* Sources */,
+				55FC45982024DF5ABA7A2364 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -124,6 +128,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55FC45982024DF5ABA7A2364 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1F71EDA2E8508501C68FFB4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		EE042FECE7F67C9334714E11 /* Sources */ = {
