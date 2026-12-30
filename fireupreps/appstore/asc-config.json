@@ -1,7 +1,14 @@
 {
+  "key_path": "/Users/emiliofont/.appstoreconnect/AuthKey.p8",
+  "key_id": "U693X7NVKN",
+  "issuer_id": "4aa94be8-0bac-416c-89dd-a26e81158cda",
+  "team_id": "DCD82H7F8R",
+  "bundle_prefix": "com.dominocode",
+  "seller_name": "DominoCode",
+  "support_email": "support@dominocode.com",
   "app_name": "Fire Up Reps: Barbell Warmup",
   "bundle_id": "com.dominocode.fireupreps",
-  "app_id": "",
+  "app_id": "6854325798",
   "version": "1.0",
   "build": "1",
   "locale": "en-US",
@@ -23,5 +30,6 @@
     "product_id": "com.dominocode.fireupreps.unlock",
     "price_tier": 3,
     "description": "Custom lifts and session history. One-time purchase."
-  }
+  },
+  "_config_path": "appstore/asc-config.json"
 }

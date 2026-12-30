@@ -18,7 +18,7 @@ KEY_ID=$(python3 -c "import json;print(json.load(open('$CONFIG'))['key_id'])")
 KEY_PATH=$(python3 -c "import json,os;print(os.path.expanduser(json.load(open('$CONFIG'))['key_path']))")
 VERSION=$(python3 -c "import json;print(json.load(open('$CONFIG')).get('version','1.0'))")
 BUILD=$(python3 -c "import json;print(json.load(open('$CONFIG')).get('build','1'))")
-PROJECT=$(ls "$ROOT"/*.xcodeproj | head -1)
+PROJECT=$(find "$ROOT" -maxdepth 1 -name "*.xcodeproj" | head -1)
 SCHEME=$(basename "$PROJECT" .xcodeproj)
 ARCHIVE="$ROOT/build/$SCHEME.xcarchive"
 
