@@ -1,0 +1,28 @@
+{
+  "app_name": "Receipt Vault: Returns",
+  "bundle_id": "com.dominocode.receiptvault",
+  "app_id": "",
+  "version": "1.0",
+  "build": "1",
+  "locale": "en-US",
+  "sku": "receiptvault1",
+  "review_details_id": "",
+  "support_email": "support@dominocode.app",
+  "metadata": {
+    "subtitle": "Warranties & expiry alerts",
+    "description": "Stop missing return windows and letting warranties expire in a drawer.\n\nReceipt Vault keeps every receipt and warranty deadline in one clean, on-device vault - with a local alert before your time runs out.\n\nSNAP & SAVE - Scan paper receipts with auto-edge detection, or import photos from your library. Everything stays on your phone: no account, no uploads, no cloud subscription.\n\nSET THE WINDOW - Pick return presets (14, 30, 60, 90 days), warranty presets (6 months, 1 or 2 years), or any custom day count. Purchase date plus window length gives you an exact deadline and a visual countdown.\n\nNEVER MISS A DEADLINE - Local notifications fire at 9:00 AM before the window closes (1, 3, or 7 days ahead - you choose). No push servers, no internet needed.\n\nEXPORT A CLAIM PACKET - Tap Export to generate a clean PDF with your item details, purchase and deadline dates, and every receipt photo on its own page - ready to email a store for a return or warranty repair.\n\nHONEST PRICING - Your first 5 receipts are free, with reminders and photo sharing included. Unlock Pro once for unlimited receipts and formatted claim PDFs. No accounts, no subscription, ever.",
+    "keywords": "warranty,deadline,tracker,reminder,refund,purchase,notification,proof,claim,invoice,shopping",
+    "promotional_text": "Snap receipts, set return windows, get alerts before deadlines. 100% on-device.",
+    "privacy_url": "https://raw.githack.com/EmiiFont/mini-apps/main/receiptvault/site/index.html",
+    "support_url": "https://raw.githack.com/EmiiFont/mini-apps/main/receiptvault/site/index.html",
+    "primary_category": "UTILITIES",
+    "secondary_category": "PRODUCTIVITY",
+    "copyright": "\u00a9 2026 DominoCode"
+  },
+  "iap": {
+    "name": "Receipt Vault Pro",
+    "product_id": "com.dominocode.receiptvault.pro",
+    "price_tier": 6,
+    "description": "Unlimited receipts and warranty claim PDF export."
+  }
+}
