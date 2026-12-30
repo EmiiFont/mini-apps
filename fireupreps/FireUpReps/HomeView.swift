@@ -41,6 +41,9 @@ struct HomeView: View {
                 if !hydrated {
                     hydrated = true
                     workingWeight = gym.lastWeight(for: exercise)
+                    let args = ProcessInfo.processInfo.arguments
+                    if args.contains("--demo-heavy") { workingWeight = 225 }
+                    if args.contains("--show-session") { showSession = true }
                 }
             }
             .toolbar {
