@@ -1,0 +1,40 @@
+name: ReceiptVault
+options:
+  bundleIdPrefix: com.dominocode
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  ReceiptVault:
+    type: application
+    platform: iOS
+    deploymentTarget:
+      iOS: "18.0"
+    sources:
+      - path: ReceiptVault
+    info:
+      path: ReceiptVault/Info.plist
+      properties:
+        CFBundleDisplayName: Receipt Vault
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        NSCameraUsageDescription: "Your camera captures receipt photos. Everything stays on your device — nothing is uploaded."
+        UILaunchScreen: { }
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: 1
+        PRODUCT_BUNDLE_IDENTIFIER: com.dominocode.receiptvault
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+schemes:
+  ReceiptVault:
+    build:
+      targets:
+        ReceiptVault: all
+    run:
+      storeKitConfiguration: ReceiptVault/Products.storekit

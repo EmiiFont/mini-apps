@@ -1,0 +1,33 @@
+{
+  "identifier" : "8C2A5D7E-3F4B-4A91-9E6C-1D2B3A4C5E6F",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "9B3E1F2A",
+      "localizations" : [
+        {
+          "description" : "Unlimited receipts and warranty claim PDF export. One-time purchase.",
+          "displayName" : "Receipt Vault Pro"
+        }
+      ],
+      "productID" : "com.dominocode.receiptvault.pro",
+      "referenceName" : "Pro Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0,
+    "patch" : 0
+  }
+}
